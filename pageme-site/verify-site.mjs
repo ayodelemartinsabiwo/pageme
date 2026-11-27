@@ -76,6 +76,24 @@ try {
   await rollout.close();
 
   const statusToken = "A".repeat(43);
+  const brandedPage = await browser.newPage();
+  await brandedPage.route("https://getpageme.app/**", async route => {
+    const url = new URL(route.request().url());
+    const response = await route.fetch({ url: `${baseUrl}${url.pathname}${url.search}` });
+    await route.fulfill({ response });
+  });
+  await brandedPage.route("**/macros/s/**", route => route.fulfill({
+    contentType: "application/json",
+    body: JSON.stringify({ status: "success", active: true, linkState: "active" }),
+  }));
+  await brandedPage.goto(`https://getpageme.app/page.html?s=${statusToken}&example=discarded`);
+  await brandedPage.locator("[data-open-app]").waitFor({ state: "visible" });
+  if (await brandedPage.locator("[data-open-app]").getAttribute("href") !==
+      `https://ayodelemartinsabiwo.github.io/pageme/page.html?s=${statusToken}`) {
+    throw new Error("Branded page cannot open older PageMe versions with the same token");
+  }
+  await brandedPage.close();
+
   for (const width of widths) {
     const statusPage = await browser.newPage({ viewport: { width, height: width < 700 ? 844 : 1000 } });
     await statusPage.route("**/macros/s/**", route => route.fulfill({

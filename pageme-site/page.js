@@ -9,6 +9,15 @@
   const openApp = document.querySelector("[data-open-app]");
   const token = new URLSearchParams(window.location.search).get("s") || "";
 
+  const appLinkForStatus = () => {
+    // Older Play versions only recognize the original verified App Link.
+    const url = window.location.hostname === "getpageme.app"
+      ? new URL("https://ayodelemartinsabiwo.github.io/pageme/page.html")
+      : new URL(window.location.href);
+    url.searchParams.set("s", token);
+    return url.href;
+  };
+
   const setState = ({ heading, message, endTime = "", actionable = false, retryable = false }) => {
     title.textContent = heading;
     copy.textContent = message;
@@ -46,7 +55,7 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const result = await response.json();
       if (result?.status === "success" && result.active === true) {
-        openApp.href = window.location.href;
+        openApp.href = appLinkForStatus();
         setState({
           heading: "They are using PageMe",
           message: "Need them? Send a page.",
