@@ -20,6 +20,19 @@ After the production release is live, verify that a Google account outside the t
 
 GitHub Pages publishes only the static website; installation and updates are handled by Google Play.
 
+## Branded domain and status links
+
+The original GitHub Pages site stays active for existing app versions and store links.
+`getpageme.app` is deployed from the same source by the
+[`getpageme-web` workflow](https://github.com/ayodelemartinsabiwo/getpageme-web/actions).
+Run that workflow after updating the source site, and check both sites.
+
+Before switching the backend's `PAGEME_STATUS_LINK_BASE_URL` to
+`https://getpageme.app/page.html?s=`, verify HTTPS and the root
+`/.well-known/assetlinks.json` on both hosts using the Play **app-signing**
+certificate. Install the compatible build through Play and test cold/warm link
+opening for both hosts and browser fallback on a phone without PageMe.
+
 ## Product Hunt launch gate
 
 The launch kit lives in `product-hunt/`. Do not submit or schedule the Product Hunt post until public Google Play installation and live two-account UCN messaging have both passed. Product Hunt outreach must ask for visits, testing, and honest feedback rather than upvotes.

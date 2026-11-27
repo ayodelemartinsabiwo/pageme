@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.pageme.app",
+      "sha256_cert_fingerprints": [
+        "4F:E7:1B:4D:66:79:2D:CB:76:34:D7:6C:96:8A:9A:13:3E:29:F3:CC:F8:B6:D4:EA:72:A7:FE:90:5D:09:96:37"
+      ]
+    }
+  }
+]
