@@ -344,6 +344,7 @@ button { font: inherit; }
 .install-steps p { margin: 0; color: var(--muted); font-size: 14px; }
 .install-actions { grid-column: 2; }
 .install-actions .play-badge-link { display: block; margin: 0 auto; }
+[data-download-link][hidden], [data-download-pending][hidden] { display: none; }
 .install-actions p { margin: 12px 0 0; color: var(--muted); font-size: 11px; text-align: center; }
 .install-actions .access-note {
   max-width: 680px;

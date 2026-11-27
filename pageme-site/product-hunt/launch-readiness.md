@@ -4,9 +4,9 @@ The Product Hunt post must remain a local draft until every launch gate is check
 
 ## Public access
 
-- [ ] Google Play Open Testing or Production is available.
+- [ ] The Google Play production release is available.
 - [ ] An account absent from every PageMe tester list can open the listing and install PageMe.
-- [ ] `site-config.js` uses `publicDownloadUrl`, sets `publicTestingAvailable` to `true`, and contains no invitation-only wording.
+- [ ] `site-config.js` points to the public Play listing and sets `downloadAvailable` to `true`.
 - [ ] The landing page, Guide, Privacy Policy, and Google Play listing agree about availability and features.
 
 ## Live UCN acceptance

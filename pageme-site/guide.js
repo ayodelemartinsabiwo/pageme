@@ -15,10 +15,13 @@
   if (!chapters.length || !chapterNav || !chapterSelect) return;
 
   const flatSteps = chapters.flatMap((chapter, chapterIndex) => chapter.steps.map((step, stepIndex) => ({ chapter, chapterIndex, step, stepIndex })));
-  const defaultHash = `${chapters[0].id}/${chapters[0].steps[0].id}`;
   const hashFor = (chapter, step) => `${chapter.id}/${step.id}`;
+  const readHash = () => {
+    const requested = decodeURIComponent(window.location.hash.slice(1));
+    return requested === "troubleshooting/invited-account" ? "troubleshooting/play-availability" : requested;
+  };
   const findSelection = () => {
-    const requested = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    const requested = readHash();
     return flatSteps.find((item) => hashFor(item.chapter, item.step) === requested) || flatSteps[0];
   };
 
@@ -82,8 +85,10 @@
   }));
 
   window.addEventListener("hashchange", render);
-  if (!window.location.hash || !flatSteps.some((item) => hashFor(item.chapter, item.step) === decodeURIComponent(window.location.hash.slice(1)))) {
-    window.history.replaceState(null, "", `#${defaultHash}`);
+  const { chapter, step } = findSelection();
+  const initialHash = hashFor(chapter, step);
+  if (window.location.hash !== `#${initialHash}`) {
+    window.history.replaceState(null, "", `#${initialHash}`);
   }
   render();
 })();

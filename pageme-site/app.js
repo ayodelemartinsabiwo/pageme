@@ -9,32 +9,18 @@
   const downloadAvailable = config.downloadAvailable === true && Boolean(config.downloadUrl);
 
   document.querySelectorAll("[data-download-link]").forEach((link) => {
-    const label = link.querySelector("[data-download-label]");
+    link.hidden = !downloadAvailable;
     if (downloadAvailable) {
       link.href = config.downloadUrl;
       link.setAttribute("target", "_blank");
       link.setAttribute("rel", "noopener");
-      link.removeAttribute("aria-disabled");
-      link.classList.remove("is-disabled");
-      if (label) label.textContent = config.downloadLabel || link.dataset.availableLabel || "Download";
       return;
     }
 
     link.removeAttribute("href");
-    link.removeAttribute("download");
-    link.setAttribute("aria-disabled", "true");
-    link.classList.add("is-disabled");
-    if (label && link.dataset.unavailableLabel) label.textContent = link.dataset.unavailableLabel;
   });
-  document.querySelectorAll("[data-test-status]").forEach((node) => {
-    if (config.testStatus) node.textContent = config.testStatus;
-  });
-  document.querySelectorAll("[data-test-access]").forEach((node) => {
-    if (config.testAccess) node.textContent = config.testAccess;
-  });
-  document.querySelectorAll("[data-access-note]").forEach((node) => {
-    if (config.accessNote) node.textContent = config.accessNote;
-    node.classList.toggle("is-public", config.publicTestingAvailable === true);
+  document.querySelectorAll("[data-download-pending]").forEach((node) => {
+    node.hidden = downloadAvailable;
   });
   document.querySelectorAll("[data-year]").forEach((node) => {
     node.textContent = String(new Date().getFullYear());

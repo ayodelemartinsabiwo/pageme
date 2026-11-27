@@ -8,20 +8,20 @@ window.PAGEME_GUIDE = [
         "id": "install",
         "title": "Install from Google Play",
         "image": "onboarding.png",
-        "alt": "PageMe Refresh install from google play; captured from the running app with fictional test data",
+        "alt": "PageMe install from google play; captured from the running app with example content",
         "instructions": [
-          "Open the PageMe Google Play testing link using the invited Google account.",
-          "Accept the test invitation, install PageMe, then open it from Google Play.",
+          "Open the Install section on the PageMe website and select the Google Play badge when available.",
+          "Tap Install in Google Play. When installation finishes, tap Open.",
           "On the first PageMe screen, choose Get started."
         ],
         "hotspots": [],
-        "note": "Google Play handles the installation. Use the testing link configured on this website."
+        "note": "PageMe requires Android 8.0 or newer."
       },
       {
         "id": "register-or-restore",
         "title": "Register or restore your UCN",
         "image": "registration.png",
-        "alt": "PageMe Refresh register or restore your ucn; captured from the running app with fictional test data",
+        "alt": "PageMe register or restore your ucn; captured from the running app with example content",
         "instructions": [
           "Choose Get started, or Sign in for an existing account.",
           "Enter name, email, and pager initials; continue to occupation, country, and focus goal.",
@@ -33,7 +33,7 @@ window.PAGEME_GUIDE = [
         "id": "permissions",
         "title": "Set up the permissions you need",
         "image": "permissions.png",
-        "alt": "PageMe Refresh set up the permissions you need; captured from the running app with fictional test data",
+        "alt": "PageMe set up the permissions you need; captured from the running app with example content",
         "instructions": [
           "Turn on Notification Capture so allowed alerts can become pages.",
           "Set up Silence other alerts and PageMe as Home.",
@@ -47,7 +47,7 @@ window.PAGEME_GUIDE = [
         "id": "choose-home",
         "title": "Choose PageMe as Home",
         "image": "permissions.png",
-        "alt": "PageMe Refresh choose pageme as home; captured from the running app with fictional test data",
+        "alt": "PageMe choose pageme as home; captured from the running app with example content",
         "instructions": [
           "When Android asks for the Home app, select PageMe and confirm the choice.",
           "PageMe returns to setup and reflects the Home setting automatically.",
@@ -60,7 +60,7 @@ window.PAGEME_GUIDE = [
         "id": "pin-and-controls",
         "title": "Pin PageMe and learn the controls",
         "image": "home.png",
-        "alt": "PageMe Refresh pin pageme and learn the controls; captured from the running app with fictional test data",
+        "alt": "PageMe pin pageme and learn the controls; captured from the running app with example content",
         "instructions": [
           "Confirm Android screen pinning when prompted.",
           "Tap rows directly, or use the arrows and centre key.",
@@ -79,7 +79,7 @@ window.PAGEME_GUIDE = [
         "id": "app-categories",
         "title": "Choose an app category",
         "image": "inbox-categories.png",
-        "alt": "PageMe Refresh choose an app category; captured from the running app with fictional test data",
+        "alt": "PageMe choose an app category; captured from the running app with example content",
         "instructions": [
           "Press INBOX to open the category list.",
           "Use the up and down arrows to select WhatsApp, SMS, PageMe, or Calls.",
@@ -91,7 +91,7 @@ window.PAGEME_GUIDE = [
         "id": "grouped-senders",
         "title": "Open a grouped sender",
         "image": "inbox-senders.png",
-        "alt": "PageMe Refresh open a grouped sender; captured from the running app with fictional test data",
+        "alt": "PageMe open a grouped sender; captured from the running app with example content",
         "instructions": [
           "Select a category to see one row for each sender.",
           "Repeated messages from the same sender stay inside that sender's conversation.",
@@ -103,7 +103,7 @@ window.PAGEME_GUIDE = [
         "id": "read-and-reply",
         "title": "Read and reply",
         "image": "read.png",
-        "alt": "PageMe Refresh read and reply; captured from the running app with fictional test data",
+        "alt": "PageMe read and reply; captured from the running app with example content",
         "instructions": [
           "The sender, source, time, and message are shown together.",
           "Tap Reply when available, or use the contextual REPLY key.",
@@ -115,7 +115,7 @@ window.PAGEME_GUIDE = [
         "id": "clear-inbox",
         "title": "Clear the inbox",
         "image": "clear.png",
-        "alt": "PageMe Refresh clear the inbox; captured from the running app with fictional test data",
+        "alt": "PageMe clear the inbox; captured from the running app with example content",
         "instructions": [
           "Open Settings and choose Clear Inbox, or use the inbox clear action.",
           "Review how many pages will be removed.",
@@ -134,7 +134,7 @@ window.PAGEME_GUIDE = [
         "id": "new-page",
         "title": "Address and write a page",
         "image": "compose.png",
-        "alt": "PageMe Refresh address and write a page; captured from the running app with fictional test data",
+        "alt": "PageMe address and write a page; captured from the running app with example content",
         "instructions": [
           "Choose Page and tap To to enter a registered UCN.",
           "Tap Message, then type using the pager keyboard.",
@@ -146,7 +146,7 @@ window.PAGEME_GUIDE = [
         "id": "keyboard-cursor",
         "title": "Edit with the cursor arrows",
         "image": "keyboard.png",
-        "alt": "PageMe Refresh edit with the cursor arrows; captured from the running app with fictional test data",
+        "alt": "PageMe edit with the cursor arrows; captured from the running app with example content",
         "instructions": [
           "Tap within TO or MSG to open the themed keyboard.",
           "Use the bottom left and right arrows to move the cursor through the text.",
@@ -158,7 +158,7 @@ window.PAGEME_GUIDE = [
         "id": "pager-codes",
         "title": "Use the Code Book",
         "image": "codes.png",
-        "alt": "PageMe Refresh use the code book; captured from the running app with fictional test data",
+        "alt": "PageMe use the code book; captured from the running app with example content",
         "instructions": [
           "Open More → Codes.",
           "Tap a code, or select it with the arrows and centre key.",
@@ -177,7 +177,7 @@ window.PAGEME_GUIDE = [
         "id": "understand-your-ucn",
         "title": "Understand and keep your UCN",
         "image": "ucn.png",
-        "alt": "PageMe Refresh understand and keep your ucn; captured from the running app with fictional test data",
+        "alt": "PageMe understand and keep your ucn; captured from the running app with example content",
         "instructions": [
           "Your UCN is your pager address, such as AYO-001.",
           "Copy it after signup or from More → Settings → Copy my UCN.",
@@ -190,7 +190,7 @@ window.PAGEME_GUIDE = [
         "id": "send-to-ucn",
         "title": "Send a direct page by UCN",
         "image": "compose.png",
-        "alt": "PageMe Refresh send a direct page by ucn; captured from the running app with fictional test data",
+        "alt": "PageMe send a direct page by ucn; captured from the running app with example content",
         "instructions": [
           "Choose Page and tap To to enter a registered UCN.",
           "Tap Message, then type using the pager keyboard.",
@@ -203,7 +203,7 @@ window.PAGEME_GUIDE = [
         "id": "receive-and-reply",
         "title": "Receive, reply, and check status",
         "image": "read.png",
-        "alt": "PageMe Refresh receive, reply, and check status; captured from the running app with fictional test data",
+        "alt": "PageMe receive, reply, and check status; captured from the running app with example content",
         "instructions": [
           "Open the PAGEME inbox category and choose the sender UCN.",
           "Read the page and choose Reply.",
@@ -215,7 +215,7 @@ window.PAGEME_GUIDE = [
         "id": "group-and-protect",
         "title": "Keep conversations grouped and safe",
         "image": "inbox-messages.png",
-        "alt": "PageMe Refresh keep conversations grouped and safe; captured from the running app with fictional test data",
+        "alt": "PageMe keep conversations grouped and safe; captured from the running app with example content",
         "instructions": [
           "Pages from the same UCN stay inside one conversation instead of creating separate sender rows.",
           "Open the message actions when you need to block a UCN or report an unwanted page.",
@@ -235,7 +235,7 @@ window.PAGEME_GUIDE = [
         "id": "duration",
         "title": "Choose a focus duration",
         "image": "timer.png",
-        "alt": "PageMe Refresh choose a focus duration; captured from the running app with fictional test data",
+        "alt": "PageMe choose a focus duration; captured from the running app with example content",
         "instructions": [
           "Open Focus.",
           "Choose a duration, or Custom for 1–999 minutes.",
@@ -247,7 +247,7 @@ window.PAGEME_GUIDE = [
         "id": "soothing-sound",
         "title": "Choose soothing sound",
         "image": "focus-sound.png",
-        "alt": "PageMe Refresh choose soothing sound; captured from the running app with fictional test data",
+        "alt": "PageMe choose soothing sound; captured from the running app with example content",
         "instructions": [
           "Open Focus.",
           "Set Focus sound to On or Off.",
@@ -259,7 +259,7 @@ window.PAGEME_GUIDE = [
         "id": "page-delivery",
         "title": "Choose how pages arrive",
         "image": "focus-pages.png",
-        "alt": "PageMe Refresh choose how pages arrive; captured from the running app with fictional test data",
+        "alt": "PageMe choose how pages arrive; captured from the running app with example content",
         "instructions": [
           "Set Page alerts to Normal or Silent.",
           "Normal allows eligible alerts; Silent stores pages in the inbox.",
@@ -271,7 +271,7 @@ window.PAGEME_GUIDE = [
         "id": "active-countdown",
         "title": "Stay in the active session",
         "image": "focus-active.png",
-        "alt": "PageMe Refresh stay in the active session; captured from the running app with fictional test data",
+        "alt": "PageMe stay in the active session; captured from the running app with example content",
         "instructions": [
           "The remaining focus time stays visible.",
           "Normal exit and unpin actions are blocked during the session.",
@@ -290,7 +290,7 @@ window.PAGEME_GUIDE = [
         "id": "configure",
         "title": "Choose allowed study apps",
         "image": "settings.png",
-        "alt": "PageMe Refresh choose allowed study apps; captured from the running app with fictional test data",
+        "alt": "PageMe choose allowed study apps; captured from the running app with example content",
         "instructions": [
           "Open More → Settings and move to Study apps.",
           "Choose up to three useful apps, such as Calendar, Calculator, or Files.",
@@ -302,7 +302,7 @@ window.PAGEME_GUIDE = [
         "id": "open-during-focus",
         "title": "Open a study app during focus",
         "image": "study.png",
-        "alt": "PageMe Refresh open a study app during focus; captured from the running app with fictional test data",
+        "alt": "PageMe open a study app during focus; captured from the running app with example content",
         "instructions": [
           "Open Study Apps from the pager during a focus session.",
           "Select the approved app with the arrows.",
@@ -321,7 +321,7 @@ window.PAGEME_GUIDE = [
         "id": "scheduled-activation",
         "title": "Create an activation schedule",
         "image": "schedule.png",
-        "alt": "PageMe Refresh create an activation schedule; captured from the running app with fictional test data",
+        "alt": "PageMe create an activation schedule; captured from the running app with example content",
         "instructions": [
           "Open More → Settings, choose Schedules & calendar, and turn on Scheduled activation.",
           "Choose One time or Weekly, then set a future local date and time.",
@@ -333,7 +333,7 @@ window.PAGEME_GUIDE = [
         "id": "calendar-reminders",
         "title": "Configure calendar reminders",
         "image": "calendar.png",
-        "alt": "PageMe Refresh configure calendar reminders; captured from the running app with fictional test data",
+        "alt": "PageMe configure calendar reminders; captured from the running app with example content",
         "instructions": [
           "Turn on Calendar reminders without enabling Scheduled activation when you only need calendar-based behavior.",
           "Enter title keywords such as focus,study and choose how early PageMe should respond.",
@@ -345,7 +345,7 @@ window.PAGEME_GUIDE = [
         "id": "scan-and-save",
         "title": "Scan and save",
         "image": "calendar.png",
-        "alt": "PageMe Refresh scan and save; captured from the running app with fictional test data",
+        "alt": "PageMe scan and save; captured from the running app with example content",
         "instructions": [
           "Allow calendar access; PageMe can read matching future titles but cannot edit events.",
           "Select Scan calendar now after adding or changing an event.",
@@ -358,7 +358,7 @@ window.PAGEME_GUIDE = [
         "id": "cancel-schedule",
         "title": "Cancel a scheduled activation",
         "image": "calendar.png",
-        "alt": "PageMe Refresh cancel a scheduled activation; captured from the running app with fictional test data",
+        "alt": "PageMe cancel a scheduled activation; captured from the running app with example content",
         "instructions": [
           "Return to Schedules & calendar.",
           "Choose Cancel scheduled activation to stop the saved timed takeover.",
@@ -377,7 +377,7 @@ window.PAGEME_GUIDE = [
         "id": "alert-display",
         "title": "Set alerts and backlight",
         "image": "settings.png",
-        "alt": "PageMe Refresh set alerts and backlight; captured from the running app with fictional test data",
+        "alt": "PageMe set alerts and backlight; captured from the running app with example content",
         "instructions": [
           "Use BACKLIGHT to control the LCD glow.",
           "Use ALERT TONE to control PageMe's page sound.",
@@ -389,7 +389,7 @@ window.PAGEME_GUIDE = [
         "id": "appearance",
         "title": "Save screen, case, and font",
         "image": "settings.png",
-        "alt": "PageMe Refresh save screen, case, and font; captured from the running app with fictional test data",
+        "alt": "PageMe save screen, case, and font; captured from the running app with example content",
         "instructions": [
           "Move to SCREEN, CASE, or FONT.",
           "Press the action key to cycle the available appearance choices.",
@@ -401,7 +401,7 @@ window.PAGEME_GUIDE = [
         "id": "emergency-contact",
         "title": "Set one trusted contact",
         "image": "emergency-contact.png",
-        "alt": "PageMe Refresh set one trusted contact; captured from the running app with fictional test data",
+        "alt": "PageMe set one trusted contact; captured from the running app with example content",
         "instructions": [
           "Open EMERGENCY SOS in Settings.",
           "Use Android's one-contact picker or enter one trusted person's details manually.",
@@ -420,7 +420,7 @@ window.PAGEME_GUIDE = [
         "id": "emergency-menu",
         "title": "Open the emergency menu",
         "image": "emergency.png",
-        "alt": "PageMe Refresh open the emergency menu; captured from the running app with fictional test data",
+        "alt": "PageMe open the emergency menu; captured from the running app with example content",
         "instructions": [
           "During focus, press Back three times quickly.",
           "Or open More → Help & emergency → Emergency options.",
@@ -432,7 +432,7 @@ window.PAGEME_GUIDE = [
         "id": "ten-minute-exit",
         "title": "Take a ten-minute emergency exit",
         "image": "emergency.png",
-        "alt": "PageMe Refresh take a ten-minute emergency exit; captured from the running app with fictional test data",
+        "alt": "PageMe take a ten-minute emergency exit; captured from the running app with example content",
         "instructions": [
           "Select EXIT PAGER — 10 MIN.",
           "PageMe temporarily restores access to the normal phone.",
@@ -444,7 +444,7 @@ window.PAGEME_GUIDE = [
         "id": "alarms",
         "title": "Handle an active alarm",
         "image": "home.png",
-        "alt": "PageMe Refresh handle an active alarm; captured from the running app with fictional test data",
+        "alt": "PageMe handle an active alarm; captured from the running app with example content",
         "instructions": [
           "A real ringing alarm can appear above PageMe with Snooze and Stop controls.",
           "Use those controls to end the active alarm without leaving the pager.",
@@ -457,7 +457,7 @@ window.PAGEME_GUIDE = [
         "id": "normal-exit",
         "title": "Exit and restore Android Home",
         "image": "home.png",
-        "alt": "PageMe Refresh exit and restore android home; captured from the running app with fictional test data",
+        "alt": "PageMe exit and restore android home; captured from the running app with example content",
         "instructions": [
           "Outside an active focus lock, press and hold Power until the exit progress completes.",
           "PageMe turns off notification capture for Pager Mode and restores the normal Android launcher.",
@@ -473,14 +473,14 @@ window.PAGEME_GUIDE = [
     "shortTitle": "Help",
     "steps": [
       {
-        "id": "invited-account",
-        "title": "Google Play cannot find the beta",
+        "id": "play-availability",
+        "title": "PageMe is unavailable on Google Play",
         "image": "onboarding.png",
-        "alt": "PageMe Refresh google play cannot find the beta; captured from the running app with fictional test data",
+        "alt": "PageMe welcome screen with the Get started button",
         "instructions": [
-          "Open the test link with the Google account that received the invitation.",
-          "If Play shows another account, switch accounts in Google Play and reopen the link.",
-          "After accepting the invitation, install from the PageMe Play listing."
+          "Check the Install section on the PageMe website for current availability.",
+          "If the Google Play listing is unavailable, PageMe may not be available in your Play country or on your device.",
+          "If you still need help, contact PageMe using the address in the Privacy Policy."
         ],
         "hotspots": []
       },
@@ -488,7 +488,7 @@ window.PAGEME_GUIDE = [
         "id": "missing-pages",
         "title": "Expected pages are missing",
         "image": "permissions.png",
-        "alt": "PageMe Refresh expected pages are missing; captured from the running app with fictional test data",
+        "alt": "PageMe expected pages are missing; captured from the running app with example content",
         "instructions": [
           "Check that Notification Capture is still enabled in Android settings.",
           "Confirm the source app can show notifications and that its conversation is not muted.",
@@ -500,7 +500,7 @@ window.PAGEME_GUIDE = [
         "id": "android-pinning",
         "title": "PageMe is not staying pinned",
         "image": "permissions.png",
-        "alt": "PageMe Refresh pageme is not staying pinned; captured from the running app with fictional test data",
+        "alt": "PageMe pageme is not staying pinned; captured from the running app with example content",
         "instructions": [
           "Confirm PageMe is the selected Home app in Android.",
           "When Android shows App is pinned, choose Got it.",
@@ -513,7 +513,7 @@ window.PAGEME_GUIDE = [
         "id": "calendar-zero",
         "title": "Calendar scan returns zero",
         "image": "calendar.png",
-        "alt": "PageMe Refresh calendar scan returns zero; captured from the running app with fictional test data",
+        "alt": "PageMe calendar scan returns zero; captured from the running app with example content",
         "instructions": [
           "Confirm Calendar access is granted and Calendar reminders is on.",
           "Make sure the future event title contains one of the saved keywords.",

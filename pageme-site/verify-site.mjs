@@ -6,7 +6,23 @@ const { chromium } = require("playwright");
 const baseUrl = process.env.PAGEME_SITE_URL || "http://127.0.0.1:4173";
 const chrome = process.env.PAGEME_CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const widths = [360, 390, 768, 1440];
+const publicPlayUrl = "https://play.google.com/store/apps/details?id=com.pageme.app";
+const staleCopy = /\b(?:beta|testers?|testing|invitation|early access)\b/i;
 const browser = await chromium.launch({ headless: true, executablePath: chrome });
+
+async function checkDownloadLinks(page, count) {
+  const links = page.locator("[data-download-link]");
+  if (await links.count() !== count) throw new Error("Expected Google Play controls are missing");
+  const available = await page.evaluate(() => window.PAGEME_SITE_CONFIG.downloadAvailable);
+  for (const link of await links.all()) {
+    if (await link.getAttribute("href") !== (available ? publicPlayUrl : null)) {
+      throw new Error("A download control does not match the public Play listing state");
+    }
+    if ((await link.getAttribute("hidden") === null) !== available) {
+      throw new Error("A download control is not gated on public availability");
+    }
+  }
+}
 
 try {
   for (const width of widths) {
@@ -15,14 +31,14 @@ try {
     const result = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
       viewportWidth: window.innerWidth,
-      ucnTitle: document.querySelector("#ucn-title")?.textContent?.trim(),
-      downloadUrl: document.querySelector("[data-download-link]")?.href,
-      status: document.querySelector("[data-test-status]")?.textContent?.trim()
+      ucnTitle: document.querySelector("#ucn-title")?.textContent?.trim()
     }));
     if (result.scrollWidth > result.viewportWidth + 1) throw new Error(`Horizontal overflow at ${width}px: ${result.scrollWidth}px`);
     if (result.ucnTitle !== "A pager address of your own.") throw new Error(`UCN section missing at ${width}px`);
-    if (result.downloadUrl !== "https://play.google.com/apps/testing/com.pageme.app") throw new Error("Closed-test link is not current");
-    if (result.status !== "Closed testing on Google Play") throw new Error("Closed-test status is not current");
+    await checkDownloadLinks(page, 3);
+    if (staleCopy.test(await page.locator("main").innerText())) throw new Error("Landing page still has testing copy");
+    const available = await page.evaluate(() => window.PAGEME_SITE_CONFIG.downloadAvailable);
+    if (await page.locator("[data-download-pending]").isVisible() === available) throw new Error("Release notice is out of sync");
     await page.close();
   }
 
@@ -36,7 +52,28 @@ try {
   }
   const guideOverflow = await guide.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
   if (guideOverflow) throw new Error("Guide has horizontal overflow at 390px");
+  await guide.goto(`${baseUrl}/guide.html#quick-start/install`);
+  await guide.locator("[data-guide-title]").filter({ hasText: "Install from Google Play" }).waitFor();
+  if (staleCopy.test(await guide.locator("main").innerText())) throw new Error("Guide still has testing copy");
+  await guide.goto(`${baseUrl}/guide.html#troubleshooting/invited-account`);
+  await guide.locator("[data-guide-title]").filter({ hasText: "PageMe is unavailable on Google Play" }).waitFor();
+  await checkDownloadLinks(guide, 1);
   await guide.close();
+
+  const privacy = await browser.newPage();
+  await privacy.goto(`${baseUrl}/privacy.html`);
+  if (staleCopy.test(await privacy.locator("main").innerText())) throw new Error("Privacy Policy still has testing copy");
+  await privacy.close();
+
+  const rollout = await browser.newPage();
+  await rollout.route("**/site-config.js?*", route => route.fulfill({
+    contentType: "application/javascript",
+    body: `window.PAGEME_SITE_CONFIG = { downloadAvailable: true, downloadUrl: ${JSON.stringify(publicPlayUrl)} };`
+  }));
+  await rollout.goto(`${baseUrl}/index.html`);
+  await checkDownloadLinks(rollout, 3);
+  if (await rollout.locator("[data-download-pending]").isVisible()) throw new Error("Release notice still visible after launch");
+  await rollout.close();
 
   const statusToken = "A".repeat(43);
   for (const width of widths) {
@@ -64,6 +101,7 @@ try {
     if (statusResult.body.includes("AYO-001") || statusResult.body.includes("example.com")) throw new Error("Public status page exposed identity data");
     if (!statusResult.openUrl?.includes(`/page.html?s=${statusToken}`)) throw new Error("Open PageMe action lost its private token");
     if (statusResult.retryVisible) throw new Error(`Retry action was visible for an active status at ${width}px`);
+    await checkDownloadLinks(statusPage, 1);
     await statusPage.close();
   }
 
