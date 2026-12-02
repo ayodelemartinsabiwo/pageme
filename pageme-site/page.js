@@ -8,6 +8,7 @@
   const retry = document.querySelector("[data-status-retry]");
   const openApp = document.querySelector("[data-open-app]");
   const token = new URLSearchParams(window.location.search).get("s") || "";
+  const isAndroid = navigator.userAgentData?.platform === "Android" || /Android/i.test(navigator.userAgent);
 
   const appLinkForStatus = () => {
     // Older Play versions only recognize the original verified App Link.
@@ -24,6 +25,7 @@
     time.hidden = !endTime;
     time.textContent = endTime;
     actions.hidden = !actionable;
+    openApp.hidden = !actionable || !isAndroid;
     retry.hidden = !retryable;
     view.setAttribute("aria-busy", "false");
   };
@@ -58,14 +60,17 @@
         openApp.href = appLinkForStatus();
         setState({
           heading: "They are using PageMe",
-          message: "Need them? Send a page.",
+          message: isAndroid ? "Need them? Send a page." : "Open this same link on an Android phone with PageMe to send a page.",
           endTime: formattedEnd(result.focusEndsAt || result.expiresAt),
           actionable: true,
         });
         return;
       }
       if (result?.linkState === "expired" || result?.code === "STATUS_LINK_EXPIRED") {
-        setState({ heading: "Pager status ended", message: "This link has ended. Ask the sender for a new one." });
+        setState({
+          heading: "Pager status ended",
+          message: "The sender's session may have ended or they may have shared a new link. Ask them for a fresh link.",
+        });
         return;
       }
       if (result?.code === "FEATURE_UNAVAILABLE") {

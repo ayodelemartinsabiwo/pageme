@@ -11,6 +11,7 @@ const staleCopy = /\b(?:beta|testers?|testing|invitation|early access)\b/i;
 const browser = await chromium.launch({ headless: true, executablePath: chrome });
 
 async function checkDownloadLinks(page, count) {
+  if (/\bpage[.·]me\b/i.test(await page.locator("body").innerText())) throw new Error("Dotted PageMe branding is visible");
   const links = page.locator("[data-download-link]");
   if (await links.count() !== count) throw new Error("Expected Google Play controls are missing");
   const available = await page.evaluate(() => window.PAGEME_SITE_CONFIG.downloadAvailable);
@@ -65,6 +66,7 @@ try {
   const privacy = await browser.newPage();
   await privacy.goto(`${baseUrl}/privacy.html`);
   if (staleCopy.test(await privacy.locator("main").innerText())) throw new Error("Privacy Policy still has testing copy");
+  if (/\bpage[.·]me\b/i.test(await privacy.locator("body").innerText())) throw new Error("Dotted PageMe branding is visible on Privacy");
   await privacy.close();
 
   const rollout = await browser.newPage();
@@ -78,7 +80,7 @@ try {
   await rollout.close();
 
   const statusToken = "A".repeat(43);
-  const brandedPage = await browser.newPage();
+  const brandedPage = await browser.newPage({ userAgent: "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36" });
   await brandedPage.route("https://getpageme.app/**", async route => {
     const url = new URL(route.request().url());
     const response = await route.fetch({ url: `${baseUrl}${url.pathname}${url.search}` });
@@ -120,6 +122,8 @@ try {
     if (statusResult.title !== "They are using PageMe") throw new Error(`Active status did not render at ${width}px`);
     if (statusResult.body.includes("AYO-001") || statusResult.body.includes("example.com")) throw new Error("Public status page exposed identity data");
     if (!statusResult.openUrl?.includes(`/page.html?s=${statusToken}`)) throw new Error("Open PageMe action lost its private token");
+    if (await statusPage.locator("[data-open-app]").isVisible()) throw new Error("Desktop status page offered a nonfunctional app launch");
+    if (!statusResult.body.includes("Open this same link on an Android phone")) throw new Error("Desktop handoff instruction is missing");
     if (statusResult.retryVisible) throw new Error(`Retry action was visible for an active status at ${width}px`);
     await checkDownloadLinks(statusPage, 1);
     await statusPage.close();
@@ -133,6 +137,9 @@ try {
   await expiredPage.goto(`${baseUrl}/page.html?s=${statusToken}`, { waitUntil: "networkidle" });
   if (await expiredPage.locator("#status-title").textContent() !== "Pager status ended") {
     throw new Error("Expired status did not fail closed");
+  }
+  if (!(await expiredPage.locator("[data-status-copy]").innerText()).includes("fresh link")) {
+    throw new Error("Expired links do not explain how to get a working replacement");
   }
   await expiredPage.close();
 
