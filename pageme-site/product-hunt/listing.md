@@ -6,11 +6,11 @@ Status: prepared, not submitted. Publish only after every item in `launch-readin
 
 - Name: PageMe
 - Tagline: Turn your Android phone into a focused pager
-- Primary URL: https://ayodelemartinsabiwo.github.io/pageme/
-- Google Play URL after public access: https://play.google.com/store/apps/details?id=com.pageme.app
-- User guide: https://ayodelemartinsabiwo.github.io/pageme/guide.html
+- Primary URL: https://getpageme.app/
+- Google Play: https://play.google.com/store/apps/details?id=com.pageme.app (Nigeria)
+- User guide: https://getpageme.app/guide.html
 - Launch tags: Android, Productivity, Lifestyle
-- Offer: Free public beta access; no promo code
+- Offer: Free Android app; no promo code
 
 ### Description
 
@@ -34,7 +34,7 @@ Calls, SMS, WhatsApp, and selected notifications become grouped pages with suppo
 
 PageMe can start through a focus timer, a saved schedule, or matching calendar events. Approved study apps, alarms, trusted contacts, and a controlled emergency exit remain available because focus still needs to be practical.
 
-The public beta is free. I would especially value honest feedback on three things: whether important communication stays reachable, whether Pager Mode creates enough separation from distracting apps, and where setup or Android permissions still feel unclear.
+PageMe is free to download in Nigeria. I would especially value honest feedback on three things: whether important communication stays reachable, whether Pager Mode creates enough separation from distracting apps, and where setup or Android permissions still feel unclear.
 
 Thank you for trying PageMe.
 
@@ -42,7 +42,7 @@ Thank you for trying PageMe.
 
 PageMe is live on Product Hunt today. It turns the Android phone you already own into a focused pager, while keeping important communication reachable. Registered users also receive a UCN for sending direct PageMe pages without sharing phone numbers.
 
-Visit the launch, try the free Android beta, and share an honest comment about the experience: [PRODUCT HUNT URL]
+Visit the launch, try the free Android app if it is available in your Play country, and share an honest comment about the experience: [PRODUCT HUNT URL]
 
 Do not change this into an upvote request. Product Hunt prohibits asking for, buying, automating, or incentivizing upvotes.
 

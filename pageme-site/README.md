@@ -16,14 +16,14 @@ python -m http.server 4173
 
 `site-config.js` contains the public Google Play listing URL. While `downloadAvailable` is false, the site shows a release-pending notice and does not link visitors to a listing they cannot use.
 
-After the production release is live, verify that a Google account outside the tester lists can install PageMe in a launch country. Then set `downloadAvailable` to `true` and deploy. No page markup change is required.
+Production availability is enabled for Nigeria. Keep the website and Guide availability copy in sync with the production countries configured in Play Console.
 
 GitHub Pages publishes only the static website; installation and updates are handled by Google Play.
 
 ## Branded domain and status links
 
 The original GitHub Pages site stays active for existing app versions and store links.
-`getpageme.app` is deployed from the same source by the
+`getpageme.app` is deployed from this tracked directory, not a local refresh snapshot, by the
 [`getpageme-web` workflow](https://github.com/ayodelemartinsabiwo/getpageme-web/actions).
 Run that workflow after updating the source site, and check both sites.
 

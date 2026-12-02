@@ -37,8 +37,10 @@ try {
     if (result.ucnTitle !== "A pager address of your own.") throw new Error(`UCN section missing at ${width}px`);
     await checkDownloadLinks(page, 3);
     if (staleCopy.test(await page.locator("main").innerText())) throw new Error("Landing page still has testing copy");
-    const available = await page.evaluate(() => window.PAGEME_SITE_CONFIG.downloadAvailable);
-    if (await page.locator("[data-download-pending]").isVisible() === available) throw new Error("Release notice is out of sync");
+    if (!await page.evaluate(() => window.PAGEME_SITE_CONFIG.downloadAvailable === true)) {
+      throw new Error("Public Google Play downloads are disabled");
+    }
+    if (await page.locator("[data-download-pending]").isVisible()) throw new Error("Release notice is still visible");
     await page.close();
   }
 
@@ -68,11 +70,11 @@ try {
   const rollout = await browser.newPage();
   await rollout.route("**/site-config.js?*", route => route.fulfill({
     contentType: "application/javascript",
-    body: `window.PAGEME_SITE_CONFIG = { downloadAvailable: true, downloadUrl: ${JSON.stringify(publicPlayUrl)} };`
+    body: `window.PAGEME_SITE_CONFIG = { downloadAvailable: false, downloadUrl: ${JSON.stringify(publicPlayUrl)} };`
   }));
   await rollout.goto(`${baseUrl}/index.html`);
   await checkDownloadLinks(rollout, 3);
-  if (await rollout.locator("[data-download-pending]").isVisible()) throw new Error("Release notice still visible after launch");
+  if (!await rollout.locator("[data-download-pending]").isVisible()) throw new Error("Unavailable state lost its notice");
   await rollout.close();
 
   const statusToken = "A".repeat(43);

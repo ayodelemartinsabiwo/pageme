@@ -3,13 +3,13 @@
 PageMe is a public source-available monorepo organized as two separate projects:
 
 - `pageme-mobile/` contains the React, Capacitor, Android, Apps Script backend, tests, and mobile release documentation.
-- `pageme-site/` contains the public landing page, interactive user guide, and Google Play beta access experience.
+- `pageme-site/` contains the public landing page, interactive user guide, and Google Play download links.
 
 The GitHub Pages workflow at `.github/workflows/deploy-pages.yml` publishes only `pageme-site/`.
 
-Website: https://ayodelemartinsabiwo.github.io/pageme/
+Website: https://getpageme.app/
 
-User guide: https://ayodelemartinsabiwo.github.io/pageme/guide.html
+User guide: https://getpageme.app/guide.html
 
 The source is publicly visible but is not open source. See `LICENSE` for the all-rights-reserved terms.
 
@@ -28,4 +28,4 @@ Serve `pageme-site/` with any static web server. The website does not share buil
 
 ## Google Play releases
 
-Public beta access is distributed through Google Play testing. Release signing and privacy checks are documented in `pageme-mobile/docs/RELEASE_AND_PRIVACY_NOTES.md`.
+PageMe is available on [Google Play](https://play.google.com/store/apps/details?id=com.pageme.app) in Nigeria. Release signing and privacy checks are documented in `pageme-mobile/docs/RELEASE_AND_PRIVACY_NOTES.md`.

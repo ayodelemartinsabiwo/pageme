@@ -10,7 +10,7 @@ window.PAGEME_GUIDE = [
         "image": "onboarding.png",
         "alt": "PageMe install from google play; captured from the running app with example content",
         "instructions": [
-          "Open the Install section on the PageMe website and select the Google Play badge when available.",
+          "Open the Install section on the PageMe website and select the Google Play badge.",
           "Tap Install in Google Play. When installation finishes, tap Open.",
           "On the first PageMe screen, choose Get started."
         ],
@@ -479,7 +479,7 @@ window.PAGEME_GUIDE = [
         "alt": "PageMe welcome screen with the Get started button",
         "instructions": [
           "Check the Install section on the PageMe website for current availability.",
-          "If the Google Play listing is unavailable, PageMe may not be available in your Play country or on your device.",
+          "PageMe is currently available in Nigeria. Availability depends on your Google Play country and device compatibility.",
           "If you still need help, contact PageMe using the address in the Privacy Policy."
         ],
         "hotspots": []
